@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>بوت عائم</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+    }
+
+    /* البوت */
+    #chatbot {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      height: 400px;
+      background-color: #f1f1f1;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+      overflow: hidden;
+      display: none; /* مخفي بالبداية */
+    }
+
+    #chatbot-header {
+      background-color: #007bff;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    #chatbot-body {
+      padding: 10px;
+      height: calc(100% - 50px);
+      overflow-y: auto;
+    }
+
+    /* زر الطفو */
+    #toggle-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #toggle-button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<!-- البوت -->
+<div id="chatbot">
+  <div id="chatbot-header">بوت الدردشة</div>
+  <div id="chatbot-body">
+    👋 مرحباً! كيف يمكنني مساعدتك اليوم؟
+  </div>
+</div>
+
+<!-- زر الفتح/الإغلاق -->
+<button id="toggle-button">💬</button>
+
+<!-- JavaScript -->
+<script>
+  const chatbot = document.getElementById('chatbot');
+  const toggleButton = document.getElementById('toggle-button');
+
+  toggleButton.addEventListener('click', () => {
+    // إظهار أو إخفاء البوت
+    if (chatbot.style.display === 'none') {
+      chatbot.style.display = 'block';
+    } else {
+      chatbot.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
